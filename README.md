@@ -1,0 +1,38 @@
+# Biomedical Research Assistant (`biomed-research-assistant`)
+
+An end-to-end portfolio project exploring **Alzheimer's disease** research literature using the public [Europe PMC REST API](https://europepmc.org/RestfulWebService) (free, no API key required).
+
+## 8-Week Roadmap
+- **Weeks 1–2 (Current):** Fetch paper metadata via REST API, clean and structure it with Pandas, and run exploratory data analysis (EDA) + publication trend visualizations.
+- **Weeks 3–4:** Persist structured metadata in SQLite (practicing SQL joins and CTEs) and build a lightweight ML/analytics component.
+- **Weeks 5–7:** Evolve the project into a deployed Biomedical RAG Assistant that retrieves public research documents, cites sources, and acknowledges uncertainty.
+
+### Week 2 Goal
+Build a reproducible data pipeline that fetches Alzheimer's publication metadata from Europe PMC, cleans missing/nested fields with Pandas, and produces clear EDA charts showing publication trends over time.
+
+### Day 1 "Done When" Criteria
+- [x] `AGENTS.md` created with stack, commands, and collaboration rules.
+- [x] Git initialized with a Python `.gitignore`, `requirements.txt`, `README.md`, and `docs/ARCHITECTURE.md`.
+- [x] `fetch_papers.py` queries Europe PMC for 20 Alzheimer's papers, parses the JSON response, and prints the `title` and `pubYear` of the first 5 papers.
+- [ ] Script verified live in the terminal and initial commit pushed to GitHub.
+
+## Project Structure
+```text
+biomed-research-assistant/
+├── AGENTS.md              # Project stack, commands, and collaboration rules
+├── README.md              # Project overview, roadmap, and setup instructions
+├── requirements.txt       # Python dependencies
+├── fetch_papers.py        # Day 1 script to query Europe PMC REST API
+└── docs/
+    └── ARCHITECTURE.md    # Living architecture overview and design decisions
+```
+
+## Quick Start (Windows PowerShell)
+```powershell
+# 1. Create and populate the virtual environment
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# 2. Fetch Alzheimer's papers from Europe PMC
+.\.venv\Scripts\python.exe fetch_papers.py
+```
