@@ -14,15 +14,21 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] `AGENTS.md` created with stack, commands, and collaboration rules.
 - [x] Git initialized with a Python `.gitignore`, `requirements.txt`, `README.md`, and `docs/ARCHITECTURE.md`.
 - [x] `fetch_papers.py` queries Europe PMC for 20 Alzheimer's papers, parses the JSON response, and prints the `title` and `pubYear` of the first 5 papers.
-- [ ] Script verified live in the terminal and initial commit pushed to GitHub.
+- [x] Script verified live in the terminal and initial commit pushed to GitHub.
+
+### Day 2 "Done When" Criteria
+- [x] `fetch_papers.py` expanded to fetch 200 Alzheimer's papers and save raw JSON to `data/raw/alzheimers_papers.json` (gitignored).
+- [x] `pandas` added to `requirements.txt` and `inspect_papers.py` created to extract 6 core metadata fields (`pmid`, `title`, `pubYear`, `journalTitle`, `authorString`, `citedByCount`) and report shape, dtypes, and missing values.
+- [x] `docs/ARCHITECTURE.md` updated for the Day 2 flow.
 
 ## Project Structure
 ```text
 biomed-research-assistant/
 ├── AGENTS.md              # Project stack, commands, and collaboration rules
 ├── README.md              # Project overview, roadmap, and setup instructions
-├── requirements.txt       # Python dependencies
-├── fetch_papers.py        # Day 1 script to query Europe PMC REST API
+├── requirements.txt       # Python dependencies (requests, pandas)
+├── fetch_papers.py        # Queries Europe PMC REST API and saves raw JSON to data/raw/
+├── inspect_papers.py      # Loads saved JSON into Pandas and audits metadata quality
 └── docs/
     └── ARCHITECTURE.md    # Living architecture overview and design decisions
 ```
@@ -33,6 +39,9 @@ biomed-research-assistant/
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 2. Fetch Alzheimer's papers from Europe PMC
+# 2. Fetch 200 Alzheimer's papers from Europe PMC and save raw JSON locally
 .\.venv\Scripts\python.exe fetch_papers.py
+
+# 3. Load saved JSON into Pandas and inspect metadata quality
+.\.venv\Scripts\python.exe inspect_papers.py
 ```

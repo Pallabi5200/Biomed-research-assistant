@@ -3,11 +3,11 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 1, Day 1 (API ingestion prototype)
+- **Current Stage:** Week 1, Day 2 (raw JSON caching + Pandas metadata inspection)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
-- **Dependencies:** `requests` (tracked in `requirements.txt`)
+- **Dependencies:** `requests`, `pandas` (tracked in `requirements.txt`)
 
 ## Common Commands (Windows PowerShell)
 ```powershell
@@ -15,8 +15,11 @@
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# Run the paper fetcher
+# Fetch 200 Alzheimer's papers and save raw JSON to data/raw/
 .\.venv\Scripts\python.exe fetch_papers.py
+
+# Load raw JSON into Pandas and inspect columns, types, and missing values
+.\.venv\Scripts\python.exe inspect_papers.py
 ```
 
 ## Collaboration & Documentation Rules

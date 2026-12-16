@@ -23,3 +23,6 @@ Thumbs.db
 
 # Jupyter checkpoints (for future EDA weeks)
 .ipynb_checkpoints/
+
+# Downloaded & generated datasets
+data/
