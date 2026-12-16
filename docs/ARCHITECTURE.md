@@ -2,7 +2,7 @@
 
 This document tracks how the pieces of **Biomedical Research Assistant** fit together as the project grows across the 8-week roadmap.
 
-## Current Architecture (Week 1 — Day 3)
+## Current Architecture (Week 1 — Day 4)
 
 ```text
 +-------------------+      HTTP GET (JSON)      +-----------------------+
@@ -23,26 +23,33 @@ This document tracks how the pieces of **Biomedical Research Assistant** fit tog
 +-------------------+        +-------------------+
           |                            |
           v                            v  (UTF-8 CSV)
-   Terminal QC Report      +------------------------------------------+
-   (shape, dtypes,         | data/processed/alzheimers_papers_clean.csv|
-    missing values)        +------------------------------------------+
+   Terminal QC Report      +-------------------------------------------+
+                           | data/processed/alzheimers_papers_clean.csv|
+                           +-------------------------------------------+
+                                       |
+                                       v
+                             +-------------------+
+                             |   eda_papers.py   |  --> Terminal EDA Summary
+                             | (Pandas/Matplotlib|  --> docs/figures/*.png
+                             +-------------------+      (committed to Git)
 ```
 
 ### Components
 - **`fetch_papers.py`**: Ingestion script. Queries Europe PMC for 200 Alzheimer's papers (`resultType=lite`), saves the raw JSON locally to `data/raw/alzheimers_papers.json`, and previews the first 5 papers.
 - **`inspect_papers.py`**: Offline QC audit script. Loads the saved raw JSON into a Pandas DataFrame with 6 core metadata fields (`pmid`, `title`, `pubYear`, `journalTitle`, `authorString`, `citedByCount`) and prints shape, column data types, missing-value counts, and a 5-row preview.
 - **`clean_papers.py`**: Reproducible Pandas cleaning pipeline. Reuses `inspect_papers` helpers to load raw JSON, standardizes column names to `snake_case`, trims whitespace, adds a `has_pmid` flag, converts `pub_year` to nullable `Int64`, fills missing descriptive text with `"Unknown"`, deduplicates by non-null `pmid` and lowercase `title`, and exports `data/processed/alzheimers_papers_clean.csv`.
+- **`eda_papers.py`**: Exploratory Data Analysis & visualization script. Loads the cleaned CSV, prints summary statistics (publication years, citations, top journals, PubMed coverage), and saves 2 Matplotlib charts to `docs/figures/`.
 
 ### Key Design Decisions
-- **Isolated environment (`.venv` + `requirements.txt`):** Tracks minimal dependencies (`requests`, `pandas`) for reproducibility.
-- **Raw vs. Processed separation (`data/raw/` → `data/processed/`):** Keeps raw API JSON untouched while exporting a clean, analysis-ready CSV for Week 2 EDA and Week 3 SQLite ingestion.
+- **Isolated environment (`.venv` + `requirements.txt`):** Tracks minimal dependencies (`requests`, `pandas`, `matplotlib`) for reproducibility.
+- **Raw vs. Processed separation (`data/raw/` → `data/processed/`):** Keeps raw API JSON untouched while exporting a clean, analysis-ready CSV for EDA and future SQLite ingestion.
 - **Preserve preprints (`has_pmid` + nullable `Int64`):** Keeps non-PubMed/preprint records instead of dropping them, using a boolean `has_pmid` flag and nullable `Int64` years for clean downstream filtering.
+- **Non-interactive Matplotlib (`Agg` backend) + `docs/figures/`:** Saves deterministic PNG charts without requiring a GUI window and commits the lightweight figures so they render directly in `README.md` on GitHub.
 - **Gitignored `data/` folder:** Keeps downloaded and generated datasets out of version control; running the scripts reproduces both `raw/` and `processed/` cleanly.
-- **Flat root layout (Week 1):** Kept the 3 Week 1 scripts at the root for simplicity; planned to refactor into `src/` in Week 2 when adding EDA and visualizations.
 
 ## Planned Evolution
 | Stage | Planned Additions |
 | :--- | :--- |
-| **Week 2** | `src/` package refactor, EDA summary script/notebook, publication trend & journal visualizations |
+| **Week 2** | `src/` package refactor, multi-year sampling/pagination for richer trend analysis |
 | **Week 3–4** | SQLite schema & loader, analytical SQL queries (joins/CTEs), ML/analytics module |
 | **Week 5–7** | Document chunking, retrieval/RAG pipeline with citations, uncertainty handling, deployment |

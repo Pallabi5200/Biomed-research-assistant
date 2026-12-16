@@ -26,17 +26,28 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] Cleaned dataset exported to `data/processed/alzheimers_papers_clean.csv` (gitignored) with a before-vs-after cleaning report.
 - [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for the Day 3 pipeline.
 
+### Day 4 "Done When" Criteria
+- [x] `matplotlib` added to `requirements.txt` and `eda_papers.py` created to compute summary statistics (years, citations, top journals, PubMed coverage).
+- [x] Two portfolio-ready PNG charts saved to `docs/figures/` and embedded below.
+- [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 4.
+
+## Exploratory Visualizations (Day 4)
+![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
+![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
+
 ## Project Structure
 ```text
 biomed-research-assistant/
 ├── AGENTS.md              # Project stack, commands, and collaboration rules
 ├── README.md              # Project overview, roadmap, and setup instructions
-├── requirements.txt       # Python dependencies (requests, pandas)
+├── requirements.txt       # Python dependencies (requests, pandas, matplotlib)
 ├── fetch_papers.py        # Queries Europe PMC REST API and saves raw JSON to data/raw/
 ├── inspect_papers.py      # Loads saved JSON into Pandas and audits metadata quality
 ├── clean_papers.py        # Cleans raw metadata and exports data/processed/ CSV
+├── eda_papers.py          # Runs EDA summary and saves Matplotlib charts to docs/figures/
 └── docs/
-    └── ARCHITECTURE.md    # Living architecture overview and design decisions
+    ├── ARCHITECTURE.md    # Living architecture overview and design decisions
+    └── figures/           # Generated EDA charts embedded in README.md
 ```
 
 ## Quick Start (Windows PowerShell)
@@ -53,4 +64,7 @@ python -m venv .venv
 
 # 4. Clean metadata and export processed CSV to data/processed/
 .\.venv\Scripts\python.exe clean_papers.py
+
+# 5. Run EDA summary and generate charts in docs/figures/
+.\.venv\Scripts\python.exe eda_papers.py
 ```

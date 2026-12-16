@@ -3,11 +3,11 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 1, Day 3 (raw JSON caching + Pandas inspection + data cleaning pipeline)
+- **Current Stage:** Week 1, Day 4 (raw JSON caching + Pandas inspection/cleaning + EDA & Matplotlib visualizations)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
-- **Dependencies:** `requests`, `pandas` (tracked in `requirements.txt`)
+- **Dependencies:** `requests`, `pandas`, `matplotlib` (tracked in `requirements.txt`)
 
 ## Common Commands (Windows PowerShell)
 ```powershell
@@ -23,6 +23,9 @@ python -m venv .venv
 
 # Clean metadata with Pandas and save processed CSV to data/processed/
 .\.venv\Scripts\python.exe clean_papers.py
+
+# Run EDA summary and generate charts in docs/figures/
+.\.venv\Scripts\python.exe eda_papers.py
 ```
 
 ## Collaboration & Documentation Rules
