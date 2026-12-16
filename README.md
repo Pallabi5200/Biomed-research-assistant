@@ -21,6 +21,11 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] `pandas` added to `requirements.txt` and `inspect_papers.py` created to extract 6 core metadata fields (`pmid`, `title`, `pubYear`, `journalTitle`, `authorString`, `citedByCount`) and report shape, dtypes, and missing values.
 - [x] `docs/ARCHITECTURE.md` updated for the Day 2 flow.
 
+### Day 3 "Done When" Criteria
+- [x] `clean_papers.py` standardizes columns to `snake_case`, trims whitespace, converts `pub_year` to nullable `Int64`, adds `has_pmid`, fills missing journal/author with `"Unknown"`, and deduplicates by non-null `pmid` and lowercase `title`.
+- [x] Cleaned dataset exported to `data/processed/alzheimers_papers_clean.csv` (gitignored) with a before-vs-after cleaning report.
+- [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for the Day 3 pipeline.
+
 ## Project Structure
 ```text
 biomed-research-assistant/
@@ -29,6 +34,7 @@ biomed-research-assistant/
 ├── requirements.txt       # Python dependencies (requests, pandas)
 ├── fetch_papers.py        # Queries Europe PMC REST API and saves raw JSON to data/raw/
 ├── inspect_papers.py      # Loads saved JSON into Pandas and audits metadata quality
+├── clean_papers.py        # Cleans raw metadata and exports data/processed/ CSV
 └── docs/
     └── ARCHITECTURE.md    # Living architecture overview and design decisions
 ```
@@ -44,4 +50,7 @@ python -m venv .venv
 
 # 3. Load saved JSON into Pandas and inspect metadata quality
 .\.venv\Scripts\python.exe inspect_papers.py
+
+# 4. Clean metadata and export processed CSV to data/processed/
+.\.venv\Scripts\python.exe clean_papers.py
 ```

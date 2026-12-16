@@ -3,7 +3,7 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 1, Day 2 (raw JSON caching + Pandas metadata inspection)
+- **Current Stage:** Week 1, Day 3 (raw JSON caching + Pandas inspection + data cleaning pipeline)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
@@ -20,6 +20,9 @@ python -m venv .venv
 
 # Load raw JSON into Pandas and inspect columns, types, and missing values
 .\.venv\Scripts\python.exe inspect_papers.py
+
+# Clean metadata with Pandas and save processed CSV to data/processed/
+.\.venv\Scripts\python.exe clean_papers.py
 ```
 
 ## Collaboration & Documentation Rules
