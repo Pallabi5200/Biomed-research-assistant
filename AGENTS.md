@@ -3,11 +3,11 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 3, Day 6 (normalized SQLite database + analytical SQL JOINs and CTEs)
+- **Current Stage:** Week 4, Day 7 (unsupervised ML topic clustering with TF-IDF + K-Means on SQLite titles)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
-- **Dependencies:** `requests`, `pandas`, `matplotlib` (tracked in `requirements.txt`), plus Python built-in `sqlite3`
+- **Dependencies:** `requests`, `pandas`, `matplotlib`, `scikit-learn` (tracked in `requirements.txt`), plus Python built-in `sqlite3`
 
 ## Common Commands (Windows PowerShell)
 ```powershell
@@ -32,6 +32,9 @@ python -m venv .venv
 
 # Run analytical SQL queries (JOINs, GROUP BY, CTEs) against data/biomed.db
 .\.venv\Scripts\python.exe -m src.query_db
+
+# Discover Alzheimer's research themes using TF-IDF + K-Means and save chart
+.\.venv\Scripts\python.exe -m src.analyze_topics
 ```
 
 ## Collaboration & Documentation Rules

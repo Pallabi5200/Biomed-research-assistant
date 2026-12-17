@@ -41,16 +41,22 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] `src/query_db.py` executes 3 analytical SQL queries (`INNER JOIN + GROUP BY + HAVING`, `CTE + LEFT JOIN`, and `CTE + ROW_NUMBER()`).
 - [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 6.
 
-## Exploratory Visualizations (2016–2025)
+### Day 7 "Done When" Criteria (Week 4 — Unsupervised ML / Topic Clustering)
+- [x] `scikit-learn` added to `requirements.txt` and `src/analyze_topics.py` created to read titles from `data/biomed.db`, vectorize with TF-IDF (with custom biomedical stop words), and cluster into 5 themes using K-Means.
+- [x] Theme summary report verified live and `docs/figures/research_themes.png` embedded below.
+- [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 7.
+
+## Exploratory & ML Visualizations (2016–2025)
 ![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
 ![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
+![Alzheimer's Research Themes (TF-IDF + K-Means)](docs/figures/research_themes.png)
 
 ## Project Structure
 ```text
 biomed-research-assistant/
 ├── AGENTS.md              # Project stack, commands, and collaboration rules
 ├── README.md              # Project overview, roadmap, and setup instructions
-├── requirements.txt       # Python dependencies (requests, pandas, matplotlib)
+├── requirements.txt       # Python dependencies (requests, pandas, matplotlib, scikit-learn)
 ├── src/
 │   ├── __init__.py        # Marks src/ as a Python package
 │   ├── fetch_papers.py    # Queries Europe PMC (2016–2025) and saves raw JSON + yearly counts
@@ -58,7 +64,8 @@ biomed-research-assistant/
 │   ├── clean_papers.py    # Cleans raw metadata and exports data/processed/ CSV
 │   ├── eda_papers.py      # Runs 10-year EDA summary and saves Matplotlib charts
 │   ├── load_db.py         # Builds & populates normalized SQLite DB (data/biomed.db)
-│   └── query_db.py        # Runs analytical SQL queries (JOINs & CTEs) on SQLite
+│   ├── query_db.py        # Runs analytical SQL queries (JOINs & CTEs) on SQLite
+│   └── analyze_topics.py  # Discovers 5 research themes via TF-IDF + K-Means clustering
 └── docs/
     ├── ARCHITECTURE.md    # Living architecture overview and design decisions
     └── figures/           # Generated EDA charts embedded in README.md
@@ -87,4 +94,7 @@ python -m venv .venv
 
 # 7. Run analytical SQL queries (JOINs & CTEs) against SQLite
 .\.venv\Scripts\python.exe -m src.query_db
+
+# 8. Discover Alzheimer's research themes via TF-IDF + K-Means clustering
+.\.venv\Scripts\python.exe -m src.analyze_topics
 ```
