@@ -3,11 +3,11 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 2, Day 5 (`src/` package refactor + 2016–2025 multi-year sampling + true 10-year trend visualizations)
+- **Current Stage:** Week 3, Day 6 (normalized SQLite database + analytical SQL JOINs and CTEs)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
-- **Dependencies:** `requests`, `pandas`, `matplotlib` (tracked in `requirements.txt`)
+- **Dependencies:** `requests`, `pandas`, `matplotlib` (tracked in `requirements.txt`), plus Python built-in `sqlite3`
 
 ## Common Commands (Windows PowerShell)
 ```powershell
@@ -26,6 +26,12 @@ python -m venv .venv
 
 # Run EDA summary and generate updated 10-year charts in docs/figures/
 .\.venv\Scripts\python.exe -m src.eda_papers
+
+# Build and populate the normalized SQLite database (data/biomed.db)
+.\.venv\Scripts\python.exe -m src.load_db
+
+# Run analytical SQL queries (JOINs, GROUP BY, CTEs) against data/biomed.db
+.\.venv\Scripts\python.exe -m src.query_db
 ```
 
 ## Collaboration & Documentation Rules

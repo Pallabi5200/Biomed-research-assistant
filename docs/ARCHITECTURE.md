@@ -2,7 +2,7 @@
 
 This document tracks how the pieces of **Biomedical Research Assistant** fit together as the project grows across the 8-week roadmap.
 
-## Current Architecture (Week 2 — Day 5)
+## Current Architecture (Week 3 — Day 6)
 
 ```text
 +-----------------------+   10 yearly HTTP GETs   +-----------------------+
@@ -27,29 +27,40 @@ This document tracks how the pieces of **Biomedical Research Assistant** fit tog
    Terminal QC Report      +-------------------------------------------+
                            | data/processed/alzheimers_papers_clean.csv|
                            +-------------------------------------------+
-                                           |
-                                           v  (+ yearly_publication_counts.json)
-                                 +-----------------------+
-                                 |   src/eda_papers.py   | --> Terminal EDA Summary
-                                 |  (Pandas/Matplotlib)  | --> docs/figures/*.png
-                                 +-----------------------+     (committed to Git)
+                                   |                         |
+                 (+ yearly counts) v                         v (+ yearly counts)
+                        +---------------------+    +--------------------+
+                        |  src/eda_papers.py  |    |   src/load_db.py   |
+                        | (Pandas/Matplotlib) |    |  (Python/sqlite3)  |
+                        +---------------------+    +--------------------+
+                           |               |                 |
+                           v               v                 v (normalized SQLite DB)
+                  Terminal EDA      docs/figures/     +---------------+
+                    Summary          (*.png in Git)   | data/biomed.db| (gitignored)
+                                                      +---------------+
+                                                             |
+                                                             v
+                                                    +-------------------+
+                                                    |  src/query_db.py  |
+                                                    | (SQL JOINs & CTEs)|
+                                                    +-------------------+
 ```
 
 ### Components (`src/` Package)
-- **`src/fetch_papers.py`**: Multi-year ingestion module. Queries Europe PMC year-by-year from **2016–2025** (`("Alzheimer's disease") AND PUB_YEAR:<year>`), collecting 30 sample papers per year (300 total) into `data/raw/alzheimers_papers.json` and true global yearly publication counts (`hitCount`) into `data/raw/yearly_publication_counts.json`.
-- **`src/inspect_papers.py`**: Offline QC audit module. Loads raw JSON into a Pandas DataFrame with 6 core metadata fields (`pmid`, `title`, `pubYear`, `journalTitle`, `authorString`, `citedByCount`) and prints shape, dtypes, missing-value percentages, and a preview.
-- **`src/clean_papers.py`**: Reproducible Pandas cleaning pipeline. Reuses `src.inspect_papers` helpers, standardizes column names to `snake_case`, trims whitespace, adds `has_pmid`, converts `pub_year` to nullable `Int64`, fills missing descriptive text with `"Unknown"`, deduplicates by non-null `pmid` and lowercase `title`, and exports `data/processed/alzheimers_papers_clean.csv`.
-- **`src/eda_papers.py`**: Exploratory Data Analysis & visualization module. Prints 10-year global growth stats, multi-year citation stats, and top journals, and saves 2 Matplotlib PNG charts to `docs/figures/`.
+- **`src/fetch_papers.py`**: Multi-year ingestion module. Queries Europe PMC year-by-year from **2016–2025** (`30` sample papers/year) using a reusable `requests.Session()`, saving `data/raw/alzheimers_papers.json` and `data/raw/yearly_publication_counts.json`.
+- **`src/inspect_papers.py`**: Offline QC audit module. Audits shape, dtypes, and missing values on raw JSON.
+- **`src/clean_papers.py`**: Reproducible Pandas cleaning pipeline. Standardizes columns to `snake_case`, adds `has_pmid`, converts `pub_year` to nullable `Int64`, deduplicates by non-null `pmid` and lowercase `title`, and exports `data/processed/alzheimers_papers_clean.csv`.
+- **`src/eda_papers.py`**: Exploratory Data Analysis & visualization module. Prints 10-year global growth & citation stats and saves 2 Matplotlib PNG charts to `docs/figures/`.
+- **`src/load_db.py`**: SQLite schema & loader module (Python built-in `sqlite3`). Creates 3 normalized tables (`journals`, `yearly_global_counts`, `papers`) with primary/foreign keys inside `data/biomed.db` using parameterized SQL (`?` placeholders) and idempotent table rebuilds.
+- **`src/query_db.py`**: Analytical SQL query runner. Executes 3 queries against `data/biomed.db` via `pd.read_sql_query()` demonstrating `INNER JOIN + GROUP BY + HAVING`, `CTE + LEFT JOIN`, and `CTE + ROW_NUMBER() OVER (PARTITION BY ...)`.
 
-### Key Design Decisions
-- **Multi-year stratified fetch + global `hitCount`:** Fixes the Day 4 recency sampling bias by sampling evenly across 10 complete calendar years (2016–2025) while recording Europe PMC's exact global `hitCount` per year for an unbiased publication trend chart.
-- **`src/` package layout (`python -m src.<module>`):** Organizes all pipeline modules under `src/` with clean package imports (`from src.inspect_papers import ...`).
-- **Raw vs. Processed separation (`data/raw/` → `data/processed/`):** Keeps raw API JSON untouched while exporting a clean, analysis-ready CSV for EDA and future SQLite ingestion.
-- **Preserve preprints (`has_pmid` + nullable `Int64`):** Keeps non-PubMed/preprint records instead of dropping them, using a boolean `has_pmid` flag and nullable `Int64` years.
-- **Non-interactive Matplotlib (`Agg` backend) + `docs/figures/`:** Saves deterministic PNG charts without requiring a GUI window and commits the lightweight figures so they render directly in `README.md`.
+### SQLite Relational Schema (`data/biomed.db`)
+- **`journals`**: `journal_id` (PK), `journal_title` (UNIQUE)
+- **`yearly_global_counts`**: `pub_year` (PK), `total_europe_pmc_hits`
+- **`papers`**: `paper_id` (PK), `pmid` (UNIQUE, nullable), `title`, `pub_year`, `journal_id` (FK → `journals.journal_id`), `author_string`, `cited_by_count`, `has_pmid`
 
 ## Planned Evolution
 | Stage | Planned Additions |
 | :--- | :--- |
-| **Week 3–4** | SQLite schema & loader (`src/load_db.py`), analytical SQL queries (joins/CTEs), ML/analytics module |
+| **Week 4** | Lightweight ML/analytics module (e.g., topic/keyword trends or citation analysis) |
 | **Week 5–7** | Document chunking, retrieval/RAG pipeline with citations, uncertainty handling, deployment |

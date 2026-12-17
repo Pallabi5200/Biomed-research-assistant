@@ -36,6 +36,11 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] `src/fetch_papers.py` upgraded to query 10 complete calendar years (**2016–2025**, 30 sample papers/year) and save true global Europe PMC yearly `hitCount`s.
 - [x] Full pipeline re-run end to end, refreshing `docs/figures/` with a true 10-year Alzheimer's publication trend chart and balanced 2016–2025 Top Journals chart.
 
+### Day 6 "Done When" Criteria (Week 3 — SQLite & SQL)
+- [x] `src/load_db.py` builds a normalized 3-table SQLite database (`journals`, `yearly_global_counts`, `papers`) at `data/biomed.db` with foreign keys and parameterized inserts.
+- [x] `src/query_db.py` executes 3 analytical SQL queries (`INNER JOIN + GROUP BY + HAVING`, `CTE + LEFT JOIN`, and `CTE + ROW_NUMBER()`).
+- [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 6.
+
 ## Exploratory Visualizations (2016–2025)
 ![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
 ![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
@@ -51,7 +56,9 @@ biomed-research-assistant/
 │   ├── fetch_papers.py    # Queries Europe PMC (2016–2025) and saves raw JSON + yearly counts
 │   ├── inspect_papers.py  # Loads saved JSON into Pandas and audits metadata quality
 │   ├── clean_papers.py    # Cleans raw metadata and exports data/processed/ CSV
-│   └── eda_papers.py      # Runs 10-year EDA summary and saves Matplotlib charts
+│   ├── eda_papers.py      # Runs 10-year EDA summary and saves Matplotlib charts
+│   ├── load_db.py         # Builds & populates normalized SQLite DB (data/biomed.db)
+│   └── query_db.py        # Runs analytical SQL queries (JOINs & CTEs) on SQLite
 └── docs/
     ├── ARCHITECTURE.md    # Living architecture overview and design decisions
     └── figures/           # Generated EDA charts embedded in README.md
@@ -74,4 +81,10 @@ python -m venv .venv
 
 # 5. Run EDA summary and refresh 10-year charts in docs/figures/
 .\.venv\Scripts\python.exe -m src.eda_papers
+
+# 6. Build and populate the normalized SQLite database (data/biomed.db)
+.\.venv\Scripts\python.exe -m src.load_db
+
+# 7. Run analytical SQL queries (JOINs & CTEs) against SQLite
+.\.venv\Scripts\python.exe -m src.query_db
 ```
