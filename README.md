@@ -31,7 +31,12 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] Two portfolio-ready PNG charts saved to `docs/figures/` and embedded below.
 - [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 4.
 
-## Exploratory Visualizations (Day 4)
+### Day 5 "Done When" Criteria
+- [x] All 4 pipeline scripts refactored into a clean `src/` package (`python -m src.<module>`).
+- [x] `src/fetch_papers.py` upgraded to query 10 complete calendar years (**2016–2025**, 30 sample papers/year) and save true global Europe PMC yearly `hitCount`s.
+- [x] Full pipeline re-run end to end, refreshing `docs/figures/` with a true 10-year Alzheimer's publication trend chart and balanced 2016–2025 Top Journals chart.
+
+## Exploratory Visualizations (2016–2025)
 ![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
 ![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
 
@@ -41,10 +46,12 @@ biomed-research-assistant/
 ├── AGENTS.md              # Project stack, commands, and collaboration rules
 ├── README.md              # Project overview, roadmap, and setup instructions
 ├── requirements.txt       # Python dependencies (requests, pandas, matplotlib)
-├── fetch_papers.py        # Queries Europe PMC REST API and saves raw JSON to data/raw/
-├── inspect_papers.py      # Loads saved JSON into Pandas and audits metadata quality
-├── clean_papers.py        # Cleans raw metadata and exports data/processed/ CSV
-├── eda_papers.py          # Runs EDA summary and saves Matplotlib charts to docs/figures/
+├── src/
+│   ├── __init__.py        # Marks src/ as a Python package
+│   ├── fetch_papers.py    # Queries Europe PMC (2016–2025) and saves raw JSON + yearly counts
+│   ├── inspect_papers.py  # Loads saved JSON into Pandas and audits metadata quality
+│   ├── clean_papers.py    # Cleans raw metadata and exports data/processed/ CSV
+│   └── eda_papers.py      # Runs 10-year EDA summary and saves Matplotlib charts
 └── docs/
     ├── ARCHITECTURE.md    # Living architecture overview and design decisions
     └── figures/           # Generated EDA charts embedded in README.md
@@ -56,15 +63,15 @@ biomed-research-assistant/
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# 2. Fetch 200 Alzheimer's papers from Europe PMC and save raw JSON locally
-.\.venv\Scripts\python.exe fetch_papers.py
+# 2. Fetch 2016–2025 Alzheimer's papers (30/year) + global yearly counts
+.\.venv\Scripts\python.exe -m src.fetch_papers
 
 # 3. Load saved JSON into Pandas and inspect metadata quality
-.\.venv\Scripts\python.exe inspect_papers.py
+.\.venv\Scripts\python.exe -m src.inspect_papers
 
 # 4. Clean metadata and export processed CSV to data/processed/
-.\.venv\Scripts\python.exe clean_papers.py
+.\.venv\Scripts\python.exe -m src.clean_papers
 
-# 5. Run EDA summary and generate charts in docs/figures/
-.\.venv\Scripts\python.exe eda_papers.py
+# 5. Run EDA summary and refresh 10-year charts in docs/figures/
+.\.venv\Scripts\python.exe -m src.eda_papers
 ```

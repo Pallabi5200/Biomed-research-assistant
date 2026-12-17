@@ -5,7 +5,7 @@ import sys
 
 import pandas as pd
 
-from inspect_papers import RAW_DATA_PATH, build_papers_dataframe, load_raw_papers
+from src.inspect_papers import RAW_DATA_PATH, build_papers_dataframe, load_raw_papers
 
 PROCESSED_DATA_PATH = Path("data/processed/alzheimers_papers_clean.csv")
 
@@ -108,7 +108,7 @@ def main() -> None:
     except FileNotFoundError:
         print(
             f"Raw data file not found at {RAW_DATA_PATH}. "
-            "Run `fetch_papers.py` first to download papers.",
+            "Run `python -m src.fetch_papers` first to download papers.",
             file=sys.stderr,
         )
         sys.exit(1)

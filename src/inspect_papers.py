@@ -67,7 +67,7 @@ def main() -> None:
     except FileNotFoundError:
         print(
             f"Raw data file not found at {RAW_DATA_PATH}. "
-            "Run `fetch_papers.py` first to download papers.",
+            "Run `python -m src.fetch_papers` first to download papers.",
             file=sys.stderr,
         )
         sys.exit(1)

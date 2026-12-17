@@ -3,7 +3,7 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 1, Day 4 (raw JSON caching + Pandas inspection/cleaning + EDA & Matplotlib visualizations)
+- **Current Stage:** Week 2, Day 5 (`src/` package refactor + 2016–2025 multi-year sampling + true 10-year trend visualizations)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
@@ -15,17 +15,17 @@
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 
-# Fetch 200 Alzheimer's papers and save raw JSON to data/raw/
-.\.venv\Scripts\python.exe fetch_papers.py
+# Fetch 2016–2025 Alzheimer's papers (30/year) + global yearly counts to data/raw/
+.\.venv\Scripts\python.exe -m src.fetch_papers
 
 # Load raw JSON into Pandas and inspect columns, types, and missing values
-.\.venv\Scripts\python.exe inspect_papers.py
+.\.venv\Scripts\python.exe -m src.inspect_papers
 
 # Clean metadata with Pandas and save processed CSV to data/processed/
-.\.venv\Scripts\python.exe clean_papers.py
+.\.venv\Scripts\python.exe -m src.clean_papers
 
-# Run EDA summary and generate charts in docs/figures/
-.\.venv\Scripts\python.exe eda_papers.py
+# Run EDA summary and generate updated 10-year charts in docs/figures/
+.\.venv\Scripts\python.exe -m src.eda_papers
 ```
 
 ## Collaboration & Documentation Rules
