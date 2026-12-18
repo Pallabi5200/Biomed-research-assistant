@@ -126,6 +126,7 @@ class BiomedicalRAGAssistant:
                     "Please ask a question related to the indexed Alzheimer's abstracts."
                 ),
                 "citations": [],
+                "hits": [],
             }
 
         # Keep only hits above the confidence threshold as supporting evidence.
@@ -147,6 +148,7 @@ class BiomedicalRAGAssistant:
             "best_score": best_score,
             "answer": "Grounded evidence from retrieved Alzheimer's abstracts:\n" + "\n".join(evidence_lines),
             "citations": citations,
+            "hits": relevant_hits,
         }
 
 

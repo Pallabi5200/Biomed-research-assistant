@@ -51,6 +51,10 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] `src/rag_assistant.py` cleans HTML, splits abstracts into overlapping 120-word chunks, retrieves top passages using TF-IDF + cosine similarity, cites real sources (`PMID`, journal, year), and abstains when relevance falls below the confidence threshold.
 - [x] Verified live with both an in-domain Alzheimer's question and an out-of-domain question.
 
+### Day 9 "Done When" Criteria (Week 6 — Interactive Streamlit Web App)
+- [x] `streamlit` added to `requirements.txt` and `app.py` built with 2 tabs: Interactive Biomedical RAG Assistant (with clickable PubMed links, sidebar sliders, and Uncertainty Guard) + Literature & ML Dashboard (displaying all 3 charts).
+- [x] Cloud-ready loading with `@st.cache_resource` (uses local cache if present, or falls back to live Europe PMC API on Streamlit Community Cloud).
+
 ## Exploratory & ML Visualizations (2016–2025)
 ![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
 ![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
@@ -61,7 +65,8 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 biomed-research-assistant/
 ├── AGENTS.md              # Project stack, commands, and collaboration rules
 ├── README.md              # Project overview, roadmap, and setup instructions
-├── requirements.txt       # Python dependencies (requests, pandas, matplotlib, scikit-learn)
+├── requirements.txt       # Python dependencies (requests, pandas, matplotlib, scikit-learn, streamlit)
+├── app.py                 # Interactive 2-tab Streamlit web app (RAG Q&A + Trends Dashboard)
 ├── src/
 │   ├── __init__.py        # Marks src/ as a Python package
 │   ├── fetch_papers.py    # Queries Europe PMC (2016–2025) and saves raw JSON + yearly counts
@@ -110,4 +115,7 @@ python -m venv .venv
 
 # 10. Run the Biomedical RAG Assistant (or pass a custom question in quotes)
 .\.venv\Scripts\python.exe -m src.rag_assistant
+
+# 11. Launch the interactive Streamlit web app in your browser
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```

@@ -3,11 +3,11 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 5, Day 8 (Biomedical RAG foundation: `resultType=core` abstracts, chunking, TF-IDF + cosine similarity retrieval, citations, and uncertainty guard)
+- **Current Stage:** Week 6, Day 9 (2-tab Streamlit web app for the Biomedical RAG Assistant + Trends Dashboard)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
-- **Dependencies:** `requests`, `pandas`, `matplotlib`, `scikit-learn` (tracked in `requirements.txt`), plus Python built-in `sqlite3`
+- **Dependencies:** `requests`, `pandas`, `matplotlib`, `scikit-learn`, `streamlit` (tracked in `requirements.txt`), plus Python built-in `sqlite3`
 
 ## Common Commands (Windows PowerShell)
 ```powershell
@@ -41,6 +41,9 @@ python -m venv .venv
 
 # Run the Biomedical RAG Assistant (demo questions or pass your own question)
 .\.venv\Scripts\python.exe -m src.rag_assistant
+
+# Launch the interactive Streamlit web app locally
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
 ## Collaboration & Documentation Rules
