@@ -3,7 +3,7 @@
 ## Project Overview
 - **Topic:** Alzheimer's disease biomedical literature
 - **Data Source:** Europe PMC REST API (`https://www.ebi.ac.uk/europepmc/webservices/rest/search`) — free, no API key required
-- **Current Stage:** Week 4, Day 7 (unsupervised ML topic clustering with TF-IDF + K-Means on SQLite titles)
+- **Current Stage:** Week 5, Day 8 (Biomedical RAG foundation: `resultType=core` abstracts, chunking, TF-IDF + cosine similarity retrieval, citations, and uncertainty guard)
 
 ## Tech Stack (Current)
 - **Language:** Python 3.14 (local virtual environment in `.venv/`)
@@ -35,6 +35,12 @@ python -m venv .venv
 
 # Discover Alzheimer's research themes using TF-IDF + K-Means and save chart
 .\.venv\Scripts\python.exe -m src.analyze_topics
+
+# Fetch 100 Alzheimer's papers with full abstracts (resultType=core) for RAG
+.\.venv\Scripts\python.exe -m src.fetch_abstracts
+
+# Run the Biomedical RAG Assistant (demo questions or pass your own question)
+.\.venv\Scripts\python.exe -m src.rag_assistant
 ```
 
 ## Collaboration & Documentation Rules

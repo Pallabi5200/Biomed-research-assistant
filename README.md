@@ -46,6 +46,11 @@ Build a reproducible data pipeline that fetches Alzheimer's publication metadata
 - [x] Theme summary report verified live and `docs/figures/research_themes.png` embedded below.
 - [x] `docs/ARCHITECTURE.md`, `AGENTS.md`, and `README.md` updated for Day 7.
 
+### Day 8 "Done When" Criteria (Week 5 — Biomedical RAG Assistant Foundation)
+- [x] `src/fetch_abstracts.py` queries Europe PMC with `resultType=core` + `HAS_ABSTRACT:y` to cache 100 Alzheimer's papers with full abstracts to `data/raw/alzheimers_abstracts.json`.
+- [x] `src/rag_assistant.py` cleans HTML, splits abstracts into overlapping 120-word chunks, retrieves top passages using TF-IDF + cosine similarity, cites real sources (`PMID`, journal, year), and abstains when relevance falls below the confidence threshold.
+- [x] Verified live with both an in-domain Alzheimer's question and an out-of-domain question.
+
 ## Exploratory & ML Visualizations (2016–2025)
 ![Alzheimer's Publications by Year](docs/figures/publications_by_year.png)
 ![Top 10 Journals Publishing Alzheimer's Research](docs/figures/top_journals.png)
@@ -65,7 +70,9 @@ biomed-research-assistant/
 │   ├── eda_papers.py      # Runs 10-year EDA summary and saves Matplotlib charts
 │   ├── load_db.py         # Builds & populates normalized SQLite DB (data/biomed.db)
 │   ├── query_db.py        # Runs analytical SQL queries (JOINs & CTEs) on SQLite
-│   └── analyze_topics.py  # Discovers 5 research themes via TF-IDF + K-Means clustering
+│   ├── analyze_topics.py  # Discovers 5 research themes via TF-IDF + K-Means clustering
+│   ├── fetch_abstracts.py # Fetches 100 Alzheimer's papers with full abstracts (core)
+│   └── rag_assistant.py   # Chunks abstracts, retrieves evidence, cites & handles uncertainty
 └── docs/
     ├── ARCHITECTURE.md    # Living architecture overview and design decisions
     └── figures/           # Generated EDA charts embedded in README.md
@@ -97,4 +104,10 @@ python -m venv .venv
 
 # 8. Discover Alzheimer's research themes via TF-IDF + K-Means clustering
 .\.venv\Scripts\python.exe -m src.analyze_topics
+
+# 9. Fetch 100 Alzheimer's papers with full abstracts (resultType=core)
+.\.venv\Scripts\python.exe -m src.fetch_abstracts
+
+# 10. Run the Biomedical RAG Assistant (or pass a custom question in quotes)
+.\.venv\Scripts\python.exe -m src.rag_assistant
 ```
